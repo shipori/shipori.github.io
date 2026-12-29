@@ -1,0 +1,798 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fff6f5">
+  <title>윙즈 &amp; 테일즈 | 조류 수인 코너</title>
+  <meta name="description" content="윙즈 &amp; 테일즈 조류 수인관에서 새 둥지를 찾는 다섯 친구를 만나 보세요. 이번 주 특별 분양 혜택도 놓치지 마세요!">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20color%3D%22%23ff7b9e%22%20viewBox%3D%220%200%2072%2048%22%3E%3Cg%20transform%3D%22translate%2832%205%29%20scale%28-.68%20.68%29%22%3E%3Cpath%20fill%3D%22currentColor%22%20stroke%3D%22none%22%20d%3D%22M3%2028Q1%2013%2017%2010Q30%208%2041%202C46%200%2048%204%2046%2010Q43%2018%2033%2020C43%2018%2044%2024%2038%2029Q32%2034%2023%2032C31%2037%2026%2043%2017%2042Q5%2040%203%2028Z%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate%2840%205%29%20scale%28.68%29%22%3E%3Cpath%20fill%3D%22currentColor%22%20stroke%3D%22none%22%20d%3D%22M3%2028Q1%2013%2017%2010Q30%208%2041%202C46%200%2048%204%2046%2010Q43%2018%2033%2020C43%2018%2044%2024%2038%2029Q32%2034%2023%2032C31%2037%2026%2043%2017%2042Q5%2040%203%2028Z%22%2F%3E%3C%2Fg%3E%0A%20%20%20%20%20%20%3Cpath%20d%3D%22M36%2045C32%2041%2017%2032%2017%2021C17%2011%2029%207%2036%2016C43%207%2055%2011%2055%2021C55%2032%2040%2041%2036%2045Z%22%20stroke%3D%22%23fff%22%20stroke-width%3D%223.5%22%20stroke-linejoin%3D%22round%22%20fill%3D%22currentColor%22%2F%3E%3C%2Fsvg%3E">
+  <!-- 캐릭터 정보와 사진첩 설정은 아래의 const profiles, const slides에서 수정하세요. -->
+  <style>
+@font-face{font-family:Jua;src:url(fonts/Jua.ttf) format("truetype");font-display:swap}
+@font-face{font-family:Pretendard;src:url(fonts/PretendardVariable.woff2) format("woff2");font-weight:100 900;font-display:swap}
+:root {
+  --ink:#573c3a;
+  --muted:#796160;
+  --pink:#ff7399;
+  --deep:#d94170;
+  --bg:#fffdfb;
+  --header:80px;
+  --round:Jua,Pretendard,sans-serif;
+}
+* {box-sizing:border-box}
+html {scroll-behavior:smooth;scroll-padding-top:var(--header)}
+body,h1,h2,p {margin:0}
+body {background:var(--bg);color:var(--ink);font:500 16px/1.55 Pretendard,sans-serif;letter-spacing:-.025em;word-break:keep-all}
+button,a,summary {-webkit-tap-highlight-color:transparent;cursor:pointer;touch-action:manipulation}
+button,a {color:inherit;font:inherit;letter-spacing:inherit;text-decoration:none}
+button {padding:0;border:0;background:none}
+button:focus-visible,a:focus-visible,summary:focus-visible {outline:3px solid #bd4270;outline-offset:3px}
+svg {display:block}
+img {display:block;width:100%;height:100%;object-fit:cover}
+.defs {position:absolute;width:0;height:0}
+.icon {width:1.25em;height:1.25em;fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;stroke-width:2;flex-shrink:0}
+.wrap {width:min(1140px,88%);margin:auto}
+h1,h2,.brand,.card-caption b {font-family:var(--round);font-weight:400;line-height:1.2;letter-spacing:-.035em}
+em {font-style:normal;color:var(--pink)}
+.btn,.icon-button,.slide-control {display:inline-flex;align-items:center;justify-content:center;border-radius:100px;transition:transform .2s,background .2s,box-shadow .2s,color .2s}
+.btn {gap:10px;font-size:17px;font-weight:750;white-space:nowrap;min-height:55px;padding:0 27px}
+.primary {background:#ff7197;color:white;box-shadow:0 5px 12px #f6819830,inset 0 -2px 0 #e8578026}
+.secondary {color:#674847;border:1.5px solid #ffc1cf;background:#fffdfd;box-shadow:0 4px 8px #da8a9814}
+.secondary .icon {color:#f96f93}
+.icon-button {width:42px;height:42px;flex:none}
+.icon-button .icon {width:23px;height:23px}
+header {background:var(--bg);position:sticky;top:0;z-index:5}
+.topbar,.actions,.brand,nav,.cta {display:flex;align-items:center}
+.topbar {height:var(--header);justify-content:space-between;position:relative}
+.brand {font-size:32px;white-space:nowrap;gap:9px;-webkit-text-stroke:.4px}
+.brand svg {width:55px;height:40px;color:#ff7b9e;margin-top:-4px}
+nav {gap:48px;position:absolute;left:50%;transform:translateX(-50%);white-space:nowrap}
+nav a {position:relative;padding:10px 0;font-weight:700;font-size:17px}
+nav a[aria-current],nav a:hover {color:#f35985}
+nav a[aria-current]::after {content:'';position:absolute;left:0;right:0;height:3px;bottom:3px;border-radius:6px;background:#ff83a4}
+.actions {gap:15px}
+#count {background:white;color:var(--deep);font-size:13px;min-width:21px;line-height:21px;border-radius:50%}
+.save[aria-pressed=true] .icon {fill:var(--pink);color:var(--pink)}
+.favorites {min-height:44px;padding:0 21px;gap:8px;font-size:16px}
+.favorites .icon {width:21px;height:21px}
+.menu {display:none}
+
+/* The storefront */
+.hero {position:relative;isolation:isolate;overflow:hidden;background-color:#fff0f1;
+  background-image:linear-gradient(#ffffff82 1.5px,transparent 1.5px),linear-gradient(90deg,#ffffff82 1.5px,transparent 1.5px),linear-gradient(105deg,#fff2f1,#ffecef);
+  background-size:36px 36px,36px 36px,100% 100%}
+.awning {height:43px;position:absolute;inset:0 0 auto;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='156' height='42' viewBox='0 0 156 42'%3E%3Cpath d='M0 0H78V10C78 52 0 52 0 10Z' fill='%23ffbaca'/%3E%3Cpath d='M78 0H156V10C156 52 78 52 78 10Z' fill='%23fffaf1'/%3E%3C/svg%3E") center top repeat-x;filter:drop-shadow(0 4px 1px #dd829318)}
+.intro {padding:96px min(2%,28px) 84px;display:grid;grid-template-columns:49% 45%;align-items:center;justify-content:space-between;position:relative}
+.welcome {position:relative;z-index:1}
+.eyebrow {display:inline-flex;align-items:center;gap:7px;color:#e95880;background:#fffdfd;border:1px solid #ffc4d1;padding:5px 15px;border-radius:30px;font-weight:800;font-size:15px;transform:rotate(-3deg)}
+.eyebrow svg {width:19px;height:19px;color:var(--pink);transform:rotate(-12deg)}
+h1 {font-size:clamp(54px,5.35vw,74px);line-height:1.13;margin:18px 0;letter-spacing:-.04em;-webkit-text-stroke:1px;white-space:nowrap}
+.welcome p,.story-copy p {font-size:19px;color:#765a59;line-height:1.65;font-weight:550}
+.cta {gap:13px;margin-top:30px}
+.cta .primary .icon {stroke-width:2.3;width:20px}
+.wave {position:absolute;bottom:-1px;left:0;height:48px;width:100%;fill:var(--bg);pointer-events:none}
+
+/* The picture slots keep the same proportions with custom images. */
+.album {position:relative;width:100%;margin-left:-2%;isolation:isolate;transform:translateY(4px)}
+.polaroid {position:relative;transform:rotate(4deg);background:white;padding:3.2% 3.2% 0;border-radius:25px;box-shadow:0 12px 23px #ac646025,0 2px 5px #ae646417}
+.picture,.portrait {position:relative;overflow:hidden;background-color:var(--tone);color:var(--accent)}
+.picture {border-radius:15px;aspect-ratio:1.42}
+.placeholder {width:100%;height:100%;display:grid;place-items:center;background:radial-gradient(#ffffff85 1.6px,transparent 1.8px) 4px 6px/24px 24px}
+.picture .placeholder:after {content:'';position:absolute;inset:11px;border:2px dashed #ffffffce;border-radius:11px;pointer-events:none}
+img + .placeholder {display:none}
+.sky {--tone:#d9efff;--accent:#765960}
+.pink {--tone:#ffe0e8;--accent:#97635c}
+.butter {--tone:#fff0c7;--accent:#976456}
+.lilac {--tone:#eae2ff;--accent:#896569}
+.mint {--tone:#d6f3eb;--accent:#906453}
+.tape {position:absolute;width:29%;height:11%;left:35%;top:-5%;transform:rotate(-10deg);background:#ff92aed9;
+  background-image:linear-gradient(90deg,#ffffff58 50%,transparent 50%),linear-gradient(#ffffff58 50%,transparent 50%);background-size:16px 16px;
+  clip-path:polygon(0 0,100% 0,98% 12%,100% 25%,98% 38%,100% 50%,98% 62%,100% 75%,98% 88%,100% 100%,0 100%,2% 88%,0 75%,2% 62%,0 50%,2% 38%,0 25%,2% 12%)}
+.dots {display:flex;justify-content:center;align-items:center;height:clamp(42px,3.8vw,52px);gap:1px}
+.dots button {display:grid;place-items:center;height:34px;min-width:21px}
+.dots button::before {content:'';width:10px;height:10px;border-radius:8px;background:#f4d6d9;transition:width .25s}
+.dots button[aria-pressed=true]::before {background:var(--pink);width:24px}
+.slide-control {position:absolute;top:45%;width:45px;height:45px;box-shadow:0 4px 11px #9a4f5926;background:#fff;color:#e76887}
+.slide-control .icon {stroke-width:2.7}
+.prev {left:0;translate:-50% -85%}
+.prev svg {transform:rotate(180deg)}
+.next {right:0;translate:50% -15%}
+.hearts,.sparkle,.sticker {position:absolute;pointer-events:none}
+.hearts {width:16%;top:3%;left:-17%;transform:rotate(-5deg)}
+.sparkle {top:4%;right:-13%;width:9%;height:14%;color:#ffc855;transform:rotate(10deg)}
+.sparkle.small {width:5%;height:8%;right:-17%;top:16%}
+.sticker {width:27%;right:-5%;bottom:-4%;transform:rotate(14deg);filter:drop-shadow(0 3px 3px #aa535329)}
+.sticker svg {position:relative;width:100%;aspect-ratio:1.5;height:auto;color:#ff82a2}
+.sticker::before {content:'';position:absolute;inset:-5%;background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20color%3D%22%23ff7b9e%22%20viewBox%3D%220%200%2072%2048%22%3E%3Cg%20transform%3D%22translate%2832%205%29%20scale%28-.68%20.68%29%22%3E%3Cpath%20fill%3D%22currentColor%22%20stroke%3D%22none%22%20d%3D%22M3%2028Q1%2013%2017%2010Q30%208%2041%202C46%200%2048%204%2046%2010Q43%2018%2033%2020C43%2018%2044%2024%2038%2029Q32%2034%2023%2032C31%2037%2026%2043%2017%2042Q5%2040%203%2028Z%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate%2840%205%29%20scale%28.68%29%22%3E%3Cpath%20fill%3D%22currentColor%22%20stroke%3D%22none%22%20d%3D%22M3%2028Q1%2013%2017%2010Q30%208%2041%202C46%200%2048%204%2046%2010Q43%2018%2033%2020C43%2018%2044%2024%2038%2029Q32%2034%2023%2032C31%2037%2026%2043%2017%2042Q5%2040%203%2028Z%22%2F%3E%3C%2Fg%3E%0A%20%20%20%20%20%20%3Cpath%20d%3D%22M36%2045C32%2041%2017%2032%2017%2021C17%2011%2029%207%2036%2016C43%207%2055%2011%2055%2021C55%2032%2040%2041%2036%2045Z%22%20stroke%3D%22%23fff%22%20stroke-width%3D%223.5%22%20stroke-linejoin%3D%22round%22%20fill%3D%22currentColor%22%2F%3E%3C%2Fsvg%3E") center/contain no-repeat;filter:brightness(0) invert(1) drop-shadow(2px 0 white) drop-shadow(-2px 0 white) drop-shadow(0 2px white) drop-shadow(0 -2px white)}
+#slides {display:block;width:100%;touch-action:pan-y pinch-zoom}
+#slides img {object-position:var(--position);animation:appear .25s ease-out}
+.placeholder .icon {width:45%;height:45%;color:var(--pink)}
+/* Friends */
+.section {padding:78px 0 96px}
+.friends {padding-top:17px}
+.heading {text-align:center;margin-bottom:28px}
+.heading>span {display:block;color:#f76992;font-weight:850;letter-spacing:.16em;font-size:14px;margin-bottom:5px}
+h2 {font-size:44px;display:flex;gap:16px;justify-content:center;align-items:center;-webkit-text-stroke:.45px}
+.heading svg {width:32px;height:32px;color:#ff96ad}
+.heading svg:first-child {transform:scaleX(-1)}
+.cards {display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:18px}
+.card {position:relative;background:white;border-radius:25px;box-shadow:0 5px 18px #97505c11,0 0 0 1px #b55e6514;transition:transform .25s}
+.profile-link {display:block;width:100%;border-radius:inherit;text-align:left;overflow:hidden}
+.portrait {aspect-ratio:1;display:block;flex:none}
+.card .portrait {aspect-ratio:4/5}
+.species,.card .save {position:absolute;top:15px;background:#fffffff0}
+.species {display:flex;align-items:center;left:15px;gap:5px;font-size:14px;font-weight:750;padding:4px 11px;border-radius:30px}
+.species .icon {color:#f8879e;width:16px;transform:rotate(-10deg)}
+.card .save {width:35px;height:35px;right:15px;color:#a7807c}
+.save .icon {width:20px;height:20px}
+.card-caption {display:block;position:relative;padding:20px 22px 22px}
+.card-caption b {font-size:28px}
+.line {display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;overflow-wrap:anywhere;text-wrap:balance;color:var(--muted);font-size:15px;line-height:1.45;height:2.9em;margin-top:6px}
+.card-caption b {display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding-right:22px}
+.species {max-width:calc(100% - 65px);overflow-wrap:anywhere}
+.species .icon {transform:none}
+.portrait img {object-position:50% 8%}
+.card-caption small {font:650 .54em Pretendard,sans-serif;color:var(--muted)}
+.card .portrait img {transition:transform .3s}
+@media (hover:hover) {
+  .card:hover .portrait img {transform:scale(1.035)}
+}
+.notice {text-align:center;color:var(--muted);font-size:14px;margin-top:22px}
+.card-caption .icon {position:absolute;right:18px;top:25px;color:#f47998}
+
+/* Story and guide */
+.story {padding:80px 0;background:#fff1f2}
+.story-inner {display:grid;grid-template-columns:43% 47%;align-items:center;justify-content:space-between;max-width:1040px}
+.shop-picture {--tone:#ffdfd6;aspect-ratio:1.2;transform:rotate(-3deg);border:13px solid white;border-radius:23px;box-shadow:0 7px 18px #9956621a}
+.store {width:55%}
+.story-copy .heading {text-align:left;margin-bottom:20px}
+.story-copy h2 {justify-content:start}
+.story-copy p {font-size:17px;margin-bottom:15px}
+.faq {max-width:800px}
+details {background:#fff7f6;border-radius:17px;margin-top:13px}
+summary {position:relative;padding:19px 50px 19px 25px;font-weight:700;list-style:none;font-size:18px}
+summary::-webkit-details-marker {display:none}
+summary:after {content:'+';position:absolute;right:22px;top:13px;font-size:25px;color:#e66988}
+details[open] summary:after {content:'−'}
+details p {padding:0 25px 21px;color:var(--muted);line-height:1.75}
+footer {background:#ffeff0}
+footer .wrap {display:flex;align-items:center;gap:20px;padding:30px 0}
+footer .brand {font-size:24px}
+footer .brand svg {width:30px}
+footer span {font-size:14px;color:var(--muted)}
+footer .icon-button {margin-left:auto;transform:rotate(-90deg);background:white;color:var(--deep)}
+
+/* Profiles and saved items */
+html:has(dialog[open]) {overflow:hidden}
+dialog {border:0;background:var(--bg);width:min(430px,92%);max-height:88dvh;padding:0;border-radius:26px;box-shadow:0 15px 65px #542d3740;color:var(--ink);overscroll-behavior:contain}
+dialog[open] {animation:appear .22s ease-out}
+dialog::backdrop {background:#4d27395c;backdrop-filter:blur(4px)}
+.close {background:#fffdfbef;position:absolute;right:13px;top:13px;z-index:1;width:36px;height:36px}
+.close svg.icon {width:20px;height:20px}
+#panel {padding:38px 26px 26px;text-align:center;max-height:inherit;overflow:auto;overscroll-behavior:contain}
+#panel h2 {font-size:30px}
+#panel p {margin:8px 0 20px;color:var(--muted)}
+.choice-row {display:flex;align-items:center;border-radius:18px;background:#fff2f3;margin-top:10px;padding-right:16px}
+.saved-list h2 {margin-bottom:22px}
+.choice-row button:first-child {padding:12px;display:flex;align-items:center;flex:1;text-align:left;gap:15px}
+.choice-row span {font-size:14px;color:var(--muted)}
+.choice-row b {display:block;font-size:19px;color:var(--ink)}
+.choice-row .portrait {width:56px;border-radius:50%}
+.choice-row .icon {color:var(--pink);margin-left:auto}
+.empty>.icon {color:#ff9eb6;margin:30px auto 20px;width:52px;height:52px}
+.profile {width:min(855px,94%);overflow-wrap:anywhere}
+.profile-heading {display:none}
+.profile #panel {display:grid;grid-template-columns:41% minmax(0,1fr);padding:26px 20px 20px;gap:30px;text-align:left}
+.profile-image {position:relative;align-self:center}
+.profile-image .portrait {width:100%;aspect-ratio:13/19;border-radius:18px}
+.profile-image img {object-fit:contain;object-position:center}
+.discount {display:flex;align-items:center;gap:6px;position:absolute;top:-10px;left:-8px;transform:rotate(-6deg);border-radius:8px;background:#fb567f;border:3px solid white;color:white;box-shadow:0 4px 7px #63332024;font:21px var(--round);padding:7px 13px}
+.discount svg {width:22px;height:22px;transform:scaleX(-1)}
+.profile-info {display:flex;flex-direction:column;padding:19px 19px 4px 0}
+.profile-type {font-size:15px;font-weight:750;color:var(--deep)}
+.name-row,.pager,.profile-actions,.profile-actions button {display:flex;align-items:center;gap:8px}
+.name-row {margin-top:4px}
+.profile #panel .name-row h2 {font-size:40px}
+.name-row .save {color:var(--pink);border:1px solid #ffd3df;background:white}
+.name-row .save .icon {width:22px;height:22px}
+.profile #panel p {font-size:17px;color:#684e4d}
+dl,dd {margin:0}
+dt {font-size:14px;font-weight:750}
+dd {font-size:15px;line-height:1.5}
+.facts {display:grid;grid-template-columns:1fr 1fr;gap:14px;border-radius:15px;padding:16px 19px;background:#fff0f2}
+.facts dt {color:#bc466a}
+.facts dd {font-weight:650;margin-top:2px}
+.traits {display:grid;gap:12px;margin:22px 0}
+.traits div {display:grid;grid-template-columns:85px 1fr}
+.traits dd {color:#775856}
+.profile-actions {border-top:1px solid #f8dedf;padding-top:13px;justify-content:center;margin-top:auto;color:#825c5b;font-size:14px;font-weight:650}
+.pager {gap:24px}
+.pager button {color:var(--deep);background:#fff0f2;width:35px;height:35px}
+.pager .icon {width:18px}
+.pager button:first-child .icon {transform:rotate(180deg)}
+.choice-row button {min-width:0;overflow-wrap:anywhere}
+
+@keyframes appear {from{opacity:0;translate:0 7px}to{opacity:1;translate:0 0}}
+@media (hover:hover) {
+  .btn:hover,.slide-control:hover {transform:translateY(-3px);box-shadow:0 6px 15px #c85e7a36}
+  .primary:hover {background:#ef5b85}
+  .icon-button:hover,.slide-control:hover {color:var(--deep);background:#fff2f6}
+  .choice-row:hover {background:#ffe6ec}
+  .card:hover {transform:translateY(-6px)}
+}
+@media (max-width:1100px) {
+  .wrap {width:90%}
+  .intro {padding:86px 1.5% 85px}
+  nav {gap:30px}
+  .cards {gap:16px}
+  .card-caption {padding:17px}
+  .card-caption .icon {top:22px}
+  .species {font-size:12px;left:10px;top:11px;padding:4px 9px}
+  .card .save {top:10px;right:10px}
+  .sparkle.small {right:-13%}
+  .sparkle {right:-10%;top:1%}
+  .hearts {left:-15%}
+  .cta .btn {padding:0 20px;font-size:16px;min-height:51px}
+  .welcome p {font-size:17px}
+}
+@media (min-width:901px) and (max-width:1024px) {
+  .card-caption {padding:15px 11px}
+  .card-caption b {font-size:24px}
+  .card-caption .icon {right:10px;top:18px}
+  .species {padding-inline:6px;left:7px;max-width:calc(100% - 54px)}
+  .species .icon {display:none}
+  .line {font-size:14px;height:4.35em;-webkit-line-clamp:3}
+}
+@media (max-width:900px) {
+  :root {--header:70px}
+  .topbar {width:94%}
+  .brand {font-size:27px;gap:6px}
+  .brand svg {width:42px}
+  nav {gap:22px}
+  nav a {font-size:15px}
+  .actions {gap:6px}
+  .favorites {font-size:15px;padding:0 15px;min-height:41px}
+  .intro {padding:78px 0 80px}
+  .welcome p,.eyebrow {font-size:15px}
+  .eyebrow {padding:4px 12px}
+  h1 {font-size:5.8vw}
+  .cta {gap:9px;margin-top:21px}
+  .cta .btn {min-height:45px;font-size:15px;gap:6px;padding:0 15px}
+  .slide-control {width:36px;height:36px}
+  .cards {display:flex;flex-wrap:wrap;justify-content:center;gap:18px}
+  .card {width:calc((100% - 36px) / 3)}
+  .profile #panel {gap:21px}
+  .species {top:16px;left:16px;font-size:14px}
+  .card .save {top:15px;right:15px}
+  h2 {font-size:37px}
+  .story-copy p {font-size:16px}
+  .story-inner {grid-template-columns:44% 50%}
+  .friends {padding-top:20px}
+}
+@media (max-width:740px) {
+  :root {--header:64px}
+  .topbar {width:94%}
+  .brand {font-size:clamp(22px,6.55vw,27px);gap:5px}
+  .brand svg {width:clamp(34px,10vw,42px)}
+  .menu {display:flex}
+  .actions {gap:5px}
+  .icon-button,.slide-control {width:44px;height:44px}
+  .favorites {font-size:15px;gap:6px;min-height:44px;padding:0 13px}
+  .favorites .icon {width:19px;height:19px}
+  nav {display:none;top:100%;background:var(--bg);width:100vw;box-shadow:0 7px 9px #a8737717;justify-content:space-evenly;padding:4px 0 12px;gap:0}
+  nav.open {display:flex}
+  nav a {font-size:16px;min-width:48px;text-align:center;padding:11px 4px}
+  .hero {background-size:27px 27px,27px 27px,100% 100%}
+  .awning {background-size:100px 27px;height:27px}
+  .intro {display:flex;flex-direction:column;padding:58px 0 75px;gap:46px}
+  .welcome {text-align:center}
+  .eyebrow {font-size:14px;gap:5px}
+  .eyebrow svg {width:16px;height:16px}
+  h1 {font-size:clamp(39px,10.7vw,58px);margin:13px 0;-webkit-text-stroke:.6px}
+  .welcome p {font-size:clamp(16px,4.4vw,17px);line-height:1.65}
+  .cta {justify-content:center}
+  .welcome .cta {width:min(85vw,340px);gap:12px;margin-inline:auto}
+  .cta .btn {font-size:16px;min-height:48px;padding:0 10px;flex:1}
+  .prev {left:4px}
+  .next {right:4px}
+  .album {width:min(82%,400px);margin:0}
+  .hearts {left:-11%;top:-6%;width:15%}
+  .sparkle {right:-11%;top:-2%}
+  .sparkle.small {right:-14%;top:13%}
+  .polaroid {border-radius:18px}
+  .picture {border-radius:11px;aspect-ratio:1.55}
+  .picture .placeholder:after {inset:7px;border-radius:8px}
+  .dots {height:39px}
+  .dots button {min-width:min(6.8vw,30px);height:39px}
+  .dots button::before {height:8px;width:8px}
+  .dots button[aria-pressed=true]::before {width:19px}
+  .wave {height:34px;width:160%}
+  .section {padding:52px 0 60px}
+  .friends {padding-top:18px}
+  .heading {margin-bottom:24px}
+  .heading>span {font-size:13px}
+  .heading svg {width:25px;height:25px}
+  h2 {font-size:34px;gap:11px}
+  .cards {gap:13px}
+  .card {border-radius:18px}
+  .card .portrait {aspect-ratio:4/5}
+  .card .save {top:7px;right:7px;width:38px;height:38px}
+  .card .save::after {content:"";position:absolute;inset:-3px}
+  .card .icon-button .icon {width:20px;height:20px}
+  .species {top:10px;left:7px;font-size:12px;gap:3px;padding:5px 6px;max-width:calc(100% - 54px)}
+  .species .icon {width:14px}
+  .card-caption {padding:14px 13px 16px}
+  .card-caption b {font-size:24px}
+  .card-caption .icon {width:18px;top:17px;right:12px}
+  .line {font-size:15px;line-height:1.5;height:auto;min-height:3em;-webkit-line-clamp:3}
+  .story {padding:56px 0}
+  .story-inner {display:flex;flex-direction:column;gap:44px;max-width:480px}
+  .shop-picture {width:90%;border-width:9px}
+  .story-copy {width:96%}
+  .story-copy p {font-size:17px;line-height:1.8}
+  summary {font-size:17px;padding:16px 36px 16px 17px}
+  summary:after {right:14px;top:10px}
+  details p {font-size:16px;padding:0 17px 17px}
+  footer .wrap {gap:10px;padding:20px 0}
+  footer .brand {font-size:20px}
+  footer span {font-size:13px}
+
+  /* Keep controls reachable while the details scroll. */
+  .close {top:5px;right:8px;z-index:3}
+  #panel {scroll-padding:60px 0 82px}
+  .saved-list #panel {padding:0 17px 16px}
+  .saved-list #panel h2,.profile-heading {
+    display:flex;align-items:center;justify-content:flex-start;gap:7px;
+    position:sticky;top:0;z-index:2;height:54px;padding:0 56px 0 20px;
+    margin:0 -17px 14px;background:var(--bg);border-bottom:1px solid #f8dedf;
+    font:400 22px var(--round);letter-spacing:-.02em
+  }
+  .profile {width:min(440px,94%);max-height:92dvh}
+  .profile #panel {display:block;padding:0 14px}
+  .profile .profile-heading {margin:0 -14px 12px}
+  .profile-heading .icon {color:var(--pink);width:22px}
+  .profile-image {width:100%;background:linear-gradient(135deg,#fff2f2,#fff8f1);border-radius:16px;padding:9px}
+  .profile-image .portrait {max-width:min(270px,29dvh);margin:auto;width:70%;border-radius:14px}
+  .profile-info {padding:15px 7px 0}
+  .profile #panel .name-row h2 {font-size:33px}
+  .name-row {justify-content:space-between}
+  .profile #panel p {font-size:17px;margin-bottom:15px}
+  .discount {font-size:16px;padding:4px 8px;top:3px;left:-4px}
+  .discount svg {width:18px}
+  .facts {gap:12px;padding:14px 15px}
+  dt {font-size:15px}
+  dd {font-size:16px;line-height:1.6}
+  .traits {gap:15px}
+  .traits div {grid-template-columns:86px minmax(0,1fr)}
+  .profile-actions {
+    position:sticky;bottom:0;background:var(--bg);border-top:1px solid #f8dedf;
+    padding:10px 17px;box-shadow:0 -6px 12px #98656508;z-index:1
+  }
+  .profile-actions {margin-inline:-21px;font-size:15px}
+  .pager {gap:30px;white-space:nowrap}
+  .pager button {width:44px;height:44px}
+  .pager .icon {width:20px}
+}
+@media (max-width:580px) {
+  .card {width:calc((100% - 13px) / 2)}
+}
+@media (max-width:380px) {
+  .favorites {padding:0 11px}
+  .actions {gap:3px}
+  .favorites .icon {display:none}
+  .welcome .cta {width:89vw;gap:9px}
+  .card-caption {padding:12px 10px}
+  .card-caption .icon {top:14px}
+  .species {left:7px;padding-inline:6px}
+  .line {font-size:14px}
+  .profile-actions {padding-inline:12px}
+}
+@media (max-width:375px) {
+  .species .icon {display:none}
+  .card-caption small {font-size:12px}
+}
+@media (max-width:350px) {
+  footer .wrap {gap:5px}
+  footer .brand {font-size:18px}
+}
+@media (prefers-reduced-motion:reduce) {
+  html {scroll-behavior:auto}
+  *,*::before,*::after {animation:none!important;transition:none!important}
+}
+  </style>
+</head>
+<body>
+  <svg class="defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="wing" viewBox="0 0 48 44"><path fill="currentColor" stroke="none" d="M3 28Q1 13 17 10Q30 8 41 2C46 0 48 4 46 10Q43 18 33 20C43 18 44 24 38 29Q32 34 23 32C31 37 26 43 17 42Q5 40 3 28Z"/></symbol>
+    <symbol id="logo" viewBox="0 0 72 48"><g transform="translate(32 5) scale(-.68 .68)"><path fill="currentColor" stroke="none" d="M3 28Q1 13 17 10Q30 8 41 2C46 0 48 4 46 10Q43 18 33 20C43 18 44 24 38 29Q32 34 23 32C31 37 26 43 17 42Q5 40 3 28Z"/></g><g transform="translate(40 5) scale(.68)"><path fill="currentColor" stroke="none" d="M3 28Q1 13 17 10Q30 8 41 2C46 0 48 4 46 10Q43 18 33 20C43 18 44 24 38 29Q32 34 23 32C31 37 26 43 17 42Q5 40 3 28Z"/></g>
+      <path d="M36 45C32 41 17 32 17 21C17 11 29 7 36 16C43 7 55 11 55 21C55 32 40 41 36 45Z" stroke="#fff" stroke-width="3.5" stroke-linejoin="round" fill="currentColor"/></symbol>
+    <symbol id="heart" viewBox="0 0 24 24"><path d="M12 21C10 19.4 2 14.3 2 8.4c0-5.5 6.6-7.4 10-2.8 3.4-4.6 10-2.7 10 2.8C22 14.3 14 19.4 12 21Z"/></symbol>
+    <symbol id="book" viewBox="0 0 24 24"><path d="M12 6C9 3.8 6.2 3.2 2 4.3v14.2c3.7-1.1 6.9-.6 10 1.5 3.1-2.1 6.3-2.6 10-1.5V4.3c-4.2-1.1-7-.5-10 1.7v14"/></symbol>
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></symbol>
+    <symbol id="chevron" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+    <symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14M19 5 5 19"/></symbol>
+    <symbol id="spark" viewBox="0 0 50 60"><path d="M25 3Q29 26 47 30Q29 34 25 57Q21 34 3 30Q21 26 25 3Z" fill="currentColor" stroke="currentColor" stroke-width="5" stroke-linejoin="round"/></symbol>
+  </svg>
+
+  <header>
+    <div class="wrap topbar">
+      <a class="brand" href="#home"><svg aria-hidden="true"><use href="#logo"/></svg>윙즈 &amp; 테일즈</a>
+      <nav aria-label="페이지 메뉴" id="navigation">
+        <a href="#home" aria-current="location">조류 수인관</a>
+        <a href="#characters">프로필</a>
+        <a href="#story">매장 소개</a>
+        <a href="#guide">분양 안내</a>
+      </nav>
+      <div class="actions">
+        <button class="btn primary favorites" data-open="favorites"><svg class="icon"><use href="#heart"/></svg>찜 목록<span id="count">0</span></button>
+        <button class="icon-button menu" aria-controls="navigation" aria-expanded="false" aria-label="메뉴"><svg class="icon" viewBox="0 0 24 24"><path d="M3 5h18M3 12h18M3 19h18"/></svg></button>
+      </div>
+    </div>
+  </header>
+  <main>
+    <section class="hero" id="home">
+      <div class="awning" aria-hidden="true"></div>
+      <div class="wrap intro">
+        <div class="welcome">
+          <span class="eyebrow"><svg><use href="#wing"/></svg>조류 수인 코너</span>
+          <h1>금주의<br><em>특별 할인</em> 코너!</h1>
+          <p>새 둥지를 찾는 다섯 친구를 소개해요.<br>분양가는 가볍게, 사랑은 평생♡</p>
+          <div class="cta">
+            <a href="#characters" class="btn primary">프로필 보기<svg class="icon"><use href="#arrow"/></svg></a>
+            <a href="#story" class="btn secondary"><svg class="icon"><use href="#book"/></svg>매장 둘러보기</a>
+          </div>
+        </div>
+
+        <div class="album" role="region" aria-label="윙즈 &amp; 테일즈 사진첩" aria-roledescription="슬라이드 쇼">
+          <div class="polaroid">
+            <button type="button" class="picture" id="slides" aria-live="polite" aria-haspopup="dialog"></button>
+            <div class="tape"></div>
+            <div class="dots"></div>
+          </div>
+          <button class="slide-control prev" aria-label="이전 이미지"><svg class="icon"><use href="#chevron"/></svg></button>
+          <button class="slide-control next" aria-label="다음 이미지"><svg class="icon"><use href="#chevron"/></svg></button>
+          <div class="sticker" aria-hidden="true"><svg><use href="#logo"/></svg></div>
+          <svg class="hearts" viewBox="0 0 86 84" aria-hidden="true">
+            <path fill="#ff91a8" d="M42 45C32 40 3 38 4 21 5 9 19 8 25 18 24 2 39-4 46 7 54 18 43 38 42 45"/>
+            <path fill="#ffb3bd" d="M65 78c-4-6-21-17-15-25 5-6 12-1 13 4 4-12 15-10 16-2 1 8-10 18-14 23"/>
+          </svg>
+          <svg class="sparkle" aria-hidden="true"><use href="#spark"/></svg>
+          <svg class="sparkle small" aria-hidden="true"><use href="#spark"/></svg>
+        </div>
+      </div>
+      <svg class="wave" aria-hidden="true" viewBox="0 0 1440 55" preserveAspectRatio="none"><path d="M0 22Q85 1 175 21T360 20T545 23T725 22T910 21T1095 22T1280 22T1460 20V55H0Z"/></svg>
+    </section>
+
+    <section class="wrap section friends" id="characters">
+      <div class="heading">
+        <span>PROFILES</span>
+        <h2><svg><use href="#wing"/></svg>조류 수인 프로필<svg><use href="#wing"/></svg></h2>
+      </div>
+      <div class="cards"></div>
+    </section>
+
+    <section class="story" id="story">
+      <div class="wrap story-inner">
+        <div class="picture shop-picture"></div>
+        <div class="story-copy">
+          <div class="heading">
+            <span>ABOUT US</span>
+            <h2>윙즈 &amp; 테일즈 펫샵</h2>
+          </div>
+          <p>윙즈 &amp; 테일즈 조류 수인관에 오신 걸 환영해요! 저희는 고객님의 생활 리듬에 꼭 맞는 반려수인을 찾아 드려요.</p>
+          <p>상냥한 모닝콜로 하루를 시작하고 싶다면 루리를, 늦은 밤까지 곁을 지켜 줄 친구를 찾으신다면 헤이즈를 만나 보세요.</p>
+          <p><strong>금주의 특별 할인 코너</strong>에서는 한 차례 가정생활을 경험한 친구들을 특별한 분양가에 소개해요. 지난 집에서 너무 이르다던 새벽 다섯 시 모닝콜이 고객님 댁에선 최고의 장점이 될지도 몰라요!</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap section faq" id="guide">
+      <div class="heading">
+        <span>ADOPTION GUIDE</span>
+        <h2><svg><use href="#wing"/></svg>분양 안내<svg><use href="#wing"/></svg></h2>
+      </div>
+      <details open><summary>목에 맨 리본은 언제 풀어도 되나요?</summary><p>평생 함께할 마음이 드셨을 때, 주인님이 직접 풀어 주세요. 리본을 푸는 순간 소유권 이전이 완료되며, 이후에는 환불이 어렵습니다.</p></details>
+      <details><summary>중성화하지 않고 데려갈 수 있나요?</summary><p>네. 이 경우 입양 시 ‘발정기 관리 서약서’에 서명하셔야 하며, 별도의 사치세가 부과됩니다.</p></details>
+      <details><summary>쇼윈도에 전시된 의상도 포함되나요?</summary><p>물론이에요! 깃털 색에 맞춰 고른 전용 의상부터 목에 맨 리본까지, 쇼윈도에서 보신 그대로 분양가에 포함돼요.</p></details>
+      <p class="notice">본 매장에서는 성인 수인만 분양합니다. 리본 개봉 후에는 환불이 불가합니다.</p>
+    </section>
+  </main>
+  <footer><div class="wrap"><a class="brand" href="#home"><svg aria-hidden="true"><use href="#logo"/></svg>윙즈 &amp; 테일즈</a><span>© Wings &amp; Tails</span><a href="#home" aria-label="맨 위로" class="icon-button"><svg class="icon"><use href="#chevron"/></svg></a></div></footer>
+  <dialog aria-labelledby="dialog-title">
+    <button class="icon-button close" aria-label="닫기"><svg class="icon"><use href="#close"/></svg></button>
+    <div id="panel"></div>
+  </dialog>
+  <script>
+// 프로필 정보. 사진첩 PNG와 별개로 아래 WebP를 카드 및 프로필에 사용합니다.
+const profiles = [
+  {
+    "id": "tiel",
+    "theme": "butter",
+    "image": "images/luri.webp",
+    "name": "루리 (Luri)",
+    "species": "모란앵무",
+    "line": "주인님♡ 내 날개 예쁘지?♡ 빨리 안 데려가고 뭐 해~?",
+    "gender": "♂ (수컷)",
+    "height": "156 cm",
+    "birthday": "7월 7일",
+    "season": "매월 3일",
+    "personality": "장난꾸러기, 애교만점. 주인님을 절대 심심하게 두지 않아요!",
+    "likes": "달달한 과일, 껴안아주는 것♡",
+    "dislikes": "혼자 있기, 지루함",
+    "talent": "낭랑한 모닝콜부터 다정한 버드키스까지 풀옵션 애교 제공! (가끔 손가락을 톡 깨무는 건 짝을 향한 넘치는 애정 표현입니다!)"
+  },
+  {
+    "id": "galah",
+    "theme": "pink",
+    "image": "images/haze.webp",
+    "name": "헤이즈 (Haze)",
+    "species": "수리부엉이",
+    "line": "주인님, 리본 답답해, 빨리 풀어줘...",
+    "gender": "♂ (수컷)",
+    "height": "159 cm",
+    "birthday": "2월 12일",
+    "season": "매월 9일",
+    "personality": "호기심이 많고 순해요! 밤에는 조금 달라져요!",
+    "likes": "과일보다는 생고기, 어두운 곳이 좋아요",
+    "dislikes": "밝은 조명, 억지로 깨우는 건 싫어요",
+    "talent": "낮에는 인형처럼 얌전해 사료비 외 유지비가 거의 안 드는 초저전력 에코 수인! 해가 지면 눈이 번쩍 뜨여 든든한 야간 방범 효과까지 1석 2조!"
+  },
+  {
+    "id": "budgie",
+    "theme": "sky",
+    "image": "images/ollie.webp",
+    "name": "올리 (Ollie)",
+    "species": "카카포",
+    "line": "어... 주인님. 배에 있는 거 풀어줘, 더 먹을래...",
+    "gender": "♂ (수컷)",
+    "height": "163 cm",
+    "birthday": "6월 4일",
+    "season": "매월 15일",
+    "personality": "순둥순둥, 엉뚱하고 천진난만해요.",
+    "likes": "달콤한 과일이 좋아요. 잔뜩 먹을래요.",
+    "dislikes": "복잡한 건 싫어요. 배고픈 것도 싫어요.",
+    "talent": "세상에서 가장 푸짐하고 말랑한 찹쌀떡 그립감! 기분이 좋으면 주인님 머리 위로 올라타 '붐~ 붐~' 세레나데를 불러줘요!"
+  },
+  {
+    "id": "owl",
+    "theme": "lilac",
+    "image": "images/shima.webp",
+    "name": "시마 (シマ)",
+    "species": "흰머리오목눈이",
+    "line": "오, 오지 마! ...아니, 리본은 풀고...",
+    "gender": "♂ (수컷)",
+    "height": "150 cm",
+    "birthday": "11월 27일",
+    "season": "매월 22일",
+    "personality": "부끄럼쟁이지만, 절대 지지 않을 거에요!",
+    "likes": "폭신한 구석, 나만 주는 간식이 좋아요.",
+    "dislikes": "큰 소리, 갑작스러운 손길은 무서워요.",
+    "talent": "한 손에 쏙 들어오는 솜뭉치같은 매력! 화가 나도 귀여워요!"
+  },
+  {
+    "id": "penguin",
+    "theme": "mint",
+    "image": "images/gugu.webp",
+    "name": "구구 (Gugu)",
+    "species": "비둘기",
+    "line": "...주인님 먹어봐도 돼?",
+    "gender": "♂ (수컷)",
+    "height": "160 cm",
+    "birthday": "9월 9일",
+    "season": "일정하지 않아요. 주변 영향을 많이 받아요!",
+    "personality": "엉뚱하고 천진난만해요.",
+    "likes": "동그랗고 반짝이는 것, 감자튀김이 좋아요.",
+    "dislikes": "배고픈 건 싫어요.",
+    "talent": "본 매장 제품 구매 시 추가금 0원 무료 증정! 아무거나 잘 먹어 식비 부담 제로, 주인님 양말 두 짝만 있어도 어디든 아늑한 둥지로 만드는 생활밀착형 인재...!",
+    "badge": "1+1 추가 증정"
+  }
+];
+
+// 첫 화면 사진첩 전용 PNG입니다. 파일만 같은 이름으로 교체하면 됩니다.
+// position은 가로와 세로 정렬 위치, portraitPosition은 기본 프로필 사진의 위치입니다.
+const slides = [
+  { image: 'images/main/1.png', position: '50% 50%', portraitPosition: '50% 0%'  }, // 루리
+  { image: 'images/main/2.png', position: '50% 50%', portraitPosition: '50% 19%' }, // 헤이즈
+  { image: 'images/main/3.png', position: '50% 50%', portraitPosition: '50% 0%'  }, // 올리
+  { image: 'images/main/4.png', position: '50% 50%', portraitPosition: '50% 12%' }, // 시마
+  { image: 'images/main/5.png', position: '50% 50%', portraitPosition: '50% 13%' }  // 구구
+];
+const shop = { image: '', alt: '윙즈 & 테일즈 펫샵 외관' };
+
+const $ = selector => document.querySelector(selector);
+const icon = name => `<svg class="icon" aria-hidden="true"><use href="#${name}"/></svg>`;
+function escapeText(value) {
+  const span = document.createElement('span');
+  span.textContent = value;
+  return span.innerHTML.replaceAll('"', '&quot;');
+}
+function photo({image, alt, name}, fallback = icon('logo')) {
+  const label = escapeText(alt || name);
+  const slot = `<span class="placeholder" role="img" aria-label="${label} 이미지 자리">${fallback}</span>`;
+  if (!image) return slot;
+  return `<img src="${escapeText(image)}" alt="${label}">${slot}`;
+}
+// Keep the placeholder visible if a custom image is missing.
+document.addEventListener('error', e => {
+  if (e.target instanceof HTMLImageElement && e.target.nextElementSibling?.matches('.placeholder')) e.target.remove();
+}, true);
+
+$('.shop-picture').innerHTML = photo(shop, `<svg class="store" viewBox="0 0 220 180" aria-hidden="true">
+  <g stroke="#956860" stroke-width="5" stroke-linejoin="round" fill="#fffbeb">
+    <rect x="28" y="58" width="164" height="105" rx="5"/>
+    <rect x="48" y="95" width="58" height="46" rx="4" fill="#c3ebe5"/>
+    <rect x="126" y="95" width="45" height="68" rx="4" fill="#ffc6cf"/>
+    <path d="M77 95v46m-29-23h58m30 8v8" stroke-linecap="round"/>
+    <path d="M13 58 34 17h152l21 41v7q-19 28-39 0-19 28-39 0-19 28-38 0-20 28-39 0-20 28-39 0Z" fill="#ff9aae"/>
+    <path d="M66 19 52 58v7q19 28 39 0V58l4-39m30 0 4 39v7q20 28 39 0v-7l-14-39" stroke-width="3"/>
+    <path d="M14 58h192" stroke-width="3"/>
+  </g></svg>`);
+
+// 1×1 빈 PNG이거나 없는 파일이면 해당 인물의 WebP를 대신 보여 줍니다.
+const covers = slides.map(slide => {
+  const cover = new Image();
+  cover.src = slide.image;
+  return cover;
+});
+let current = 0;
+const dots = $('.dots');
+dots.innerHTML = slides.map((_, i) => `<button aria-label="${i + 1}번째 이미지, ${escapeText(profiles[i].name)}"></button>`).join('');
+function showSlide(index) {
+  current = (index + slides.length) % slides.length;
+  const slide = slides[current];
+  const frame = $('#slides');
+  const person = profiles[current];
+  frame.className = 'picture ' + person.theme;
+  frame.dataset.profile = person.id;
+  frame.setAttribute('aria-label', person.name + ' 프로필 보기');
+  const cover = covers[current];
+  const hasCover = cover.naturalWidth > 1 && cover.naturalHeight > 1;
+  frame.style.setProperty('--position', hasCover ? slide.position : slide.portraitPosition);
+  frame.innerHTML = photo({ image: hasCover ? slide.image : person.image, alt: person.name });
+  [...dots.children].forEach((button, i) => button.setAttribute('aria-pressed', i === current));
+}
+[...dots.children].forEach((button, i) => button.onclick = () => showSlide(i));
+$('.prev').onclick = () => showSlide(current - 1);
+$('.next').onclick = () => showSlide(current + 1);
+$('.album').onkeydown = event => {
+  if (event.key === 'ArrowRight') showSlide(current + 1);
+  if (event.key === 'ArrowLeft') showSlide(current - 1);
+};
+let touch;
+$('#slides').addEventListener('touchstart', e => touch = e.touches[0], {passive: true});
+$('#slides').addEventListener('touchend', e => {
+  if (!touch) return;
+  const dx = e.changedTouches[0].clientX - touch.clientX;
+  const dy = e.changedTouches[0].clientY - touch.clientY;
+  touch = null;
+  if (Math.abs(dx) > Math.max(45, Math.abs(dy))) {
+    if (e.cancelable) e.preventDefault();
+    showSlide(current + (dx < 0 ? 1 : -1));
+  }
+}, {passive: false});
+covers.forEach((cover, i) => {
+  cover.addEventListener('load', () => {
+    if (i === current && cover.naturalWidth > 1 && cover.naturalHeight > 1) showSlide(i);
+  });
+});
+showSlide(0);
+
+const fields = {
+  gender: '성별', height: '신장', birthday: '생일', season: '구애기',
+  personality: '성격', likes: '좋아하는 것', dislikes: '싫어하는 것', talent: '장점'
+};
+const find = id => profiles.find(item => item.id === id);
+const saved = new Set();
+const storageKey = 'wings-tails-favorites';
+try {
+  const existing = JSON.parse(localStorage.getItem(storageKey));
+  profiles.forEach(f => { if (existing?.includes(f.id)) saved.add(f.id); });
+} catch { /* Private browsing can restrict local storage. */ }
+
+const modal = $('dialog');
+const panel = $('#panel');
+function setPanel(html, mode) {
+  modal.className = mode;
+  panel.innerHTML = html;
+  if (!modal.open) modal.showModal();
+  $('.close').focus({preventScroll: true});
+  panel.scrollTop = 0;
+}
+function saveButton(f) {
+  return `<button class="save icon-button" data-save="${f.id}" aria-label="${escapeText(f.name)} 찜하기" aria-pressed="${saved.has(f.id)}">${icon('heart')}</button>`;
+}
+function portrait(f) {
+  return `<span class="portrait ${f.theme}">${photo(f)}</span>`;
+}
+function updateSaved() {
+  $('#count').textContent = saved.size;
+  document.querySelectorAll('[data-save]').forEach(b => b.setAttribute('aria-pressed', saved.has(b.dataset.save)));
+}
+function renderCards() {
+  $('.cards').innerHTML = profiles.map(f => `
+    <article class="card">
+      <button class="profile-link" data-profile="${f.id}" aria-label="${escapeText(f.name)} 프로필 보기">
+        ${portrait(f)}
+        <span class="species">${icon('wing')}${escapeText(f.species)}</span>
+        <span class="card-caption"><b>${escapeText(f.name).replace(/(\(.+\))$/, '<small>$1</small>')}</b><span class="line">${escapeText(f.line)}</span>${icon('chevron')}</span>
+      </button>
+      ${saveButton(f)}
+    </article>`).join('');
+  updateSaved();
+}
+function favorites() {
+  const list = profiles.filter(f => saved.has(f.id));
+  setPanel(`<h2 id="dialog-title">찜 목록</h2>
+    ${list.length ? list.map(f => `
+      <div class="choice-row">
+        <button data-profile="${f.id}">${portrait(f)}<span><b>${escapeText(f.name)}</b>${escapeText(f.species)}</span></button>
+        ${saveButton(f)}
+      </div>`).join('') : `
+      <div class="empty">${icon('heart')}<p>찜한 프로필이 없어요.<br>카드의 하트를 눌러 보세요.</p>
+      <a href="#characters" class="btn primary" data-dismiss>프로필 보기</a></div>`}`, 'saved-list');
+}
+
+function profile(f) {
+  const index = profiles.indexOf(f);
+  const rows = keys => keys.map(key => `<div><dt>${fields[key]}</dt><dd>${escapeText(f[key]) || '—'}</dd></div>`).join('');
+  setPanel(`
+    <div class="profile-heading">${icon('wing')}조류 수인 프로필</div>
+    <div class="profile-image">
+      ${portrait(f)}
+      <span class="discount">${icon('wing')}${escapeText(f.badge || '특별 할인')}</span>
+    </div>
+    <div class="profile-info">
+      <span class="profile-type">${escapeText(f.species)} 수인</span>
+      <div class="name-row"><h2 id="dialog-title">${escapeText(f.name)}</h2>${saveButton(f)}</div>
+      <p>${escapeText(f.line)}</p>
+      <dl class="facts">${rows(['gender','height','birthday','season'])}</dl>
+      <dl class="traits">${rows(['personality','likes','dislikes','talent'])}</dl>
+      <div class="profile-actions">
+        <div class="pager">
+          <button class="icon-button" aria-label="이전 프로필" data-profile="${profiles.at(index-1).id}">${icon('chevron')}</button>
+          ${index+1} / ${profiles.length}
+          <button class="icon-button" aria-label="다음 프로필" data-profile="${profiles[(index+1)%profiles.length].id}">${icon('chevron')}</button>
+        </div>
+      </div>
+    </div>`, 'profile');
+}
+
+document.addEventListener('click', e => {
+  const action = e.target.closest('button, a');
+  if (!action) return;
+  const {open, profile: id, save, dismiss} = action.dataset;
+  if (open === 'favorites') favorites();
+  if (id) profile(find(id));
+  if (save) {
+    if (saved.has(save)) saved.delete(save);
+    else saved.add(save);
+    try { localStorage.setItem(storageKey, JSON.stringify([...saved])); } catch { /* Session only. */ }
+    updateSaved();
+    if (modal.open && modal.classList.contains('saved-list')) favorites();
+  }
+  if (dismiss !== undefined || action.matches('.close')) modal.close();
+});
+modal.onclick = e => { if (e.target === modal) modal.close(); };
+renderCards();
+
+const menu = $('.menu');
+function toggleMenu(expanded) {
+  menu.setAttribute('aria-expanded', expanded);
+  $('nav').classList.toggle('open', expanded);
+}
+menu.onclick = () => toggleMenu(menu.getAttribute('aria-expanded') !== 'true');
+document.addEventListener('click', e => { if (!menu.contains(e.target)) toggleMenu(false); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape') toggleMenu(false); });
+
+const nav = [...document.querySelectorAll('nav a')];
+function updateNavigation() {
+  const atEnd = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 3;
+  const active = atEnd ? nav.at(-1) : nav.filter(a => $(a.hash).getBoundingClientRect().top <= 135).at(-1);
+  nav.forEach(a => a === active ? a.setAttribute('aria-current', 'location') : a.removeAttribute('aria-current'));
+}
+window.addEventListener('scroll', updateNavigation, {passive: true});
+updateNavigation();
+  </script>
+</body>
+</html>
